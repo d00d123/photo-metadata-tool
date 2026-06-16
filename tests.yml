@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg
+        run: brew install ffmpeg
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip3 install -r requirements.txt
+          pip3 install pytest
+
+      - name: Run test suite
+        run: python3 -m pytest tests/ -v
+
+      - name: Verify core module imports without GUI
+        run: |
+          python3 -c "
+          import sys
+          assert not any(m.startswith('tkinter') for m in sys.modules)
+          import metadata_core
+          assert not any(m.startswith('tkinter') for m in sys.modules), 'tkinter leaked into metadata_core'
+          print('metadata_core imports cleanly with no tkinter dependency')
+          "
