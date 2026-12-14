@@ -32,7 +32,7 @@ Built for cybersecurity professionals, journalists, researchers, and privacy-con
 Requires macOS and Python 3.9+.
 
 ```bash
-git clone https://github.com/alexbranz/photo-metadata-tool.git
+git clone https://github.com/d00d123/photo-metadata-tool.git
 cd photo-metadata-tool
 pip3 install -r requirements.txt
 brew install ffmpeg
@@ -80,7 +80,7 @@ photo-metadata-tool/
 ```
 
 `metadata_core.py` has zero GUI dependencies and is fully unit-tested —
-63 tests covering EXIF read/write, GPS conversion, risk detection,
+68 tests covering EXIF read/write, GPS conversion, risk detection,
 spoofing, PDF, presets, and backups. Run locally with:
 
 ```bash

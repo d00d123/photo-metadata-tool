@@ -44,6 +44,7 @@ temp/
 
 # Test output
 *.txt
+!requirements.txt
 !README.md
 !LIMITATIONS.md
 

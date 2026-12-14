@@ -1,0 +1,6 @@
+Pillow
+piexif
+pillow-heif
+pypdf
+mutagen
+tkinterdnd2
